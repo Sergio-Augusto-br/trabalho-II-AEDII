@@ -1,0 +1,51 @@
+{
+  "tipo": "experimentos_oficiais",
+  "identificador": "oficial_seed_101",
+  "valores_n": [
+    50,
+    100,
+    200,
+    500
+  ],
+  "k": 5,
+  "algoritmos": [
+    "bfs",
+    "dfs",
+    "dijkstra"
+  ],
+  "repeticoes_construcao": 1,
+  "repeticoes_busca": 5,
+  "formatos": [
+    "csv",
+    "json",
+    "png"
+  ],
+  "mapas_previstos": 1,
+  "grafos_previstos": 4,
+  "buscas_previstas": 60,
+  "configuracao_base": {
+    "largura": 100,
+    "altura": 100,
+    "seed": 101,
+    "quantidade_obstaculos": 10,
+    "dimensao_minima_obstaculos": 8,
+    "dimensao_maxima_obstaculos": 20,
+    "origem": {
+      "x": 5,
+      "y": 5
+    },
+    "destino": {
+      "x": 95,
+      "y": 95
+    },
+    "n": 100,
+    "k": 5
+  },
+  "ambiente_execucao": {
+    "python": "3.14.7",
+    "sistema": "Linux-6.18.55-1-MANJARO-x86_64-with-glibc2.44",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5"
+  },
+  "nota": "Bateria oficial aprovada no protocolo da Etapa 14."
+}

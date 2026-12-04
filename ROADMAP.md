@@ -453,16 +453,18 @@ Possibilidades:
 
 ### Etapa 20 — Preparação da defesa
 
-- [ ] Explicar geração do mapa.
-- [ ] Explicar lista de adjacência.
-- [ ] Explicar PRM.
-- [ ] Explicar verificação de colisões.
-- [ ] Explicar BFS.
-- [ ] Explicar DFS.
-- [ ] Explicar Dijkstra.
-- [ ] Demonstrar alteração de parâmetros.
-- [ ] Interpretar resultados.
-- [ ] Verificar entregáveis.
+- [x] Preparar explicação da geração do mapa.
+- [x] Preparar explicação da lista de adjacência.
+- [x] Preparar explicação do PRM.
+- [x] Preparar explicação da verificação de colisões.
+- [x] Preparar explicação da BFS.
+- [x] Preparar explicação da DFS.
+- [x] Preparar explicação do Dijkstra.
+- [x] Preparar demonstração de alteração de parâmetros.
+- [x] Preparar interpretação dos resultados.
+- [x] Verificar entregáveis e preservar dados essenciais em `docs/dados/`.
+
+Roteiro em `docs/GUIA_DEFESA.md`. Ensaio oral e participação de todos os integrantes são pendências humanas.
 
 ## Regra de atualização
 
