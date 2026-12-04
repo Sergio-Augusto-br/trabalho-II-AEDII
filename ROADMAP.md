@@ -430,15 +430,15 @@ Possibilidades:
 
 ### Etapa 18 — Relatório
 
-- [ ] Introdução.
-- [ ] Descrição do problema.
-- [ ] Representação do grafo.
-- [ ] Implementação do PRM.
-- [ ] Implementação das buscas.
-- [ ] Metodologia experimental.
-- [ ] Tabelas e gráficos.
-- [ ] Discussão dos resultados.
-- [ ] Conclusões.
+- [x] Introdução.
+- [x] Descrição do problema.
+- [x] Representação do grafo.
+- [x] Implementação do PRM.
+- [x] Implementação das buscas.
+- [x] Metodologia experimental.
+- [x] Tabelas e gráficos.
+- [x] Discussão dos resultados.
+- [x] Conclusões.
 
 ### Etapa 19 — Documentação final
 
