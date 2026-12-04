@@ -404,6 +404,8 @@ Registrar:
 
 Executar somente os experimentos aprovados.
 
+STATUS: NÃO APLICÁVEL NESTE PROTOCOLO. O PDF exige apenas a variação de N; as questões sobre K serão respondidas conceitualmente na Etapa 17. Nenhuma bateria complementar foi aprovada ou executada.
+
 Possibilidades:
 
 - Variação de K.
