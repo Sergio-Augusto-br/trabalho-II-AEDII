@@ -338,19 +338,19 @@ Comando:
 
 ### Etapa 13 — Auditoria dos requisitos
 
-- [ ] Verificar RF01 até RF50.
-- [ ] Verificar RNF01 até RNF15.
-- [ ] Verificar RN01 até RN13.
-- [ ] Comparar o sistema com o PDF do professor.
-- [ ] Identificar funcionalidades ausentes.
-- [ ] Verificar dependências utilizadas.
-- [ ] Verificar documentação.
-- [ ] Verificar limitações.
-- [ ] Apresentar relatório de validação.
+- [x] Verificar RF01 até RF50.
+- [x] Verificar RNF01 até RNF15.
+- [x] Verificar RN01 até RN13.
+- [x] Comparar o sistema com o PDF do professor.
+- [x] Identificar funcionalidades ausentes.
+- [x] Verificar dependências utilizadas.
+- [x] Verificar documentação.
+- [x] Verificar limitações.
+- [x] Apresentar relatório de validação em `docs/RELATORIO_VALIDACAO_ETAPA13.md`.
 
 ## PONTO DE CONTROLE OBRIGATÓRIO
 
-STATUS: AGUARDANDO CONCLUSÃO DAS FASES ANTERIORES.
+STATUS: AUDITORIA CONCLUÍDA; EXPERIMENTOS OFICIAIS BLOQUEADOS ATÉ PROTOCOLO E AUTORIZAÇÃO EXPRESSA.
 
 Após a etapa 13, interromper o desenvolvimento e informar ao usuário:
 
