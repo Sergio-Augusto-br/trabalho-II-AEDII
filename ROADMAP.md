@@ -10,12 +10,12 @@ Organizar o desenvolvimento incremental do simulador de planejamento de caminhos
 - [x] Definição dos requisitos.
 - [x] Planejamento da arquitetura.
 - [x] Preparação do ambiente.
-- [ ] Implementação.
-- [ ] Validação.
-- [ ] Autorização experimental.
-- [ ] Experimentação.
-- [ ] Relatório.
-- [ ] Entrega.
+- [x] Implementação.
+- [x] Validação.
+- [x] Autorização experimental.
+- [x] Experimentação.
+- [x] Relatório.
+- [ ] Entrega ao professor e defesa presencial (dependem dos integrantes).
 
 ## FASE 1 — Preparação
 
@@ -228,7 +228,7 @@ Tarefas:
 - [x] Comparar algoritmos lado a lado.
 - [x] Adicionar legendas.
 - [x] Verificar proporção dos eixos.
-- [ ] Implementar exportação PNG.
+- [x] Implementar exportação PNG (integrada na Etapa 10).
 
 Critérios de aceite:
 
@@ -330,7 +330,7 @@ Critérios de aceite:
 - [x] Verificar interface CLI.
 - [x] Verificar exportações.
 - [x] Verificar bloqueio experimental.
-- [ ] Corrigir falhas identificadas.
+- [x] Revisar falhas identificadas: nenhuma falha funcional após executar a suíte na `.venv` (271 testes aprovados); a dependência direta de NumPy foi declarada na Etapa 19.
 
 Comando:
 
@@ -338,19 +338,19 @@ Comando:
 
 ### Etapa 13 — Auditoria dos requisitos
 
-- [ ] Verificar RF01 até RF50.
-- [ ] Verificar RNF01 até RNF15.
-- [ ] Verificar RN01 até RN13.
-- [ ] Comparar o sistema com o PDF do professor.
-- [ ] Identificar funcionalidades ausentes.
-- [ ] Verificar dependências utilizadas.
-- [ ] Verificar documentação.
-- [ ] Verificar limitações.
-- [ ] Apresentar relatório de validação.
+- [x] Verificar RF01 até RF50.
+- [x] Verificar RNF01 até RNF15.
+- [x] Verificar RN01 até RN13.
+- [x] Comparar o sistema com o PDF do professor.
+- [x] Identificar funcionalidades ausentes.
+- [x] Verificar dependências utilizadas.
+- [x] Verificar documentação.
+- [x] Verificar limitações.
+- [x] Apresentar relatório de validação em `docs/RELATORIO_VALIDACAO_ETAPA13.md`.
 
 ## PONTO DE CONTROLE OBRIGATÓRIO
 
-STATUS: AGUARDANDO CONCLUSÃO DAS FASES ANTERIORES.
+STATUS: PONTO DE CONTROLE CUMPRIDO; PROTOCOLO CONFIRMADO, PROTEÇÃO TÉCNICA IMPLEMENTADA E BATERIA OFICIAL EXECUTADA COM AUTORIZAÇÃO DO USUÁRIO.
 
 Após a etapa 13, interromper o desenvolvimento e informar ao usuário:
 
@@ -360,22 +360,24 @@ Não executar as etapas seguintes automaticamente.
 
 ## FASE 4 — Experimentação
 
-BLOQUEADA ATÉ AUTORIZAÇÃO EXPRESSA.
+AUTORIZADA PELO USUÁRIO PARA O PROTOCOLO EM `docs/PROTOCOLO_EXPERIMENTAL.md`.
 
 ### Etapa 14 — Protocolo experimental
 
-- [ ] Confirmar a seed atribuída ao grupo.
-- [ ] Confirmar mapa e posições S e G.
-- [ ] Confirmar valores de K.
-- [ ] Confirmar valores de N.
-- [ ] Definir quantidade de repetições temporais.
-- [ ] Definir condições de execução.
-- [ ] Aprovar experimentos complementares.
-- [ ] Obter autorização do usuário.
+- [x] Confirmar a seed atribuída ao grupo: 101.
+- [x] Confirmar mapa 100 × 100, S=(5,5), G=(95,95) e 10 obstáculos.
+- [x] Confirmar K=5.
+- [x] Confirmar N=50,100,200,500.
+- [x] Definir cinco repetições temporais por busca e grafo.
+- [x] Definir condições em `docs/PROTOCOLO_EXPERIMENTAL.md`.
+- [x] Verificar complementares no PDF: nenhum obrigatório nem aprovado.
+- [x] Obter autorização do usuário nesta conversa.
 
 ### Etapa 15 — Experimentos obrigatórios
 
 Executar somente após aprovação.
+
+STATUS: CONCLUÍDA. Coleta e verificação em `docs/RESULTADOS_ETAPA15.md`; dados brutos locais em `resultados/experimentos_oficiais/baterias/oficial_seed_101_001/`.
 
 | Experimento | N | Algoritmos |
 |---|---|---|
@@ -402,6 +404,8 @@ Registrar:
 
 Executar somente os experimentos aprovados.
 
+STATUS: NÃO APLICÁVEL NESTE PROTOCOLO. O PDF exige apenas a variação de N; as questões sobre K serão respondidas conceitualmente na Etapa 17. Nenhuma bateria complementar foi aprovada ou executada.
+
 Possibilidades:
 
 - Variação de K.
@@ -411,54 +415,56 @@ Possibilidades:
 
 ### Etapa 17 — Análise dos resultados
 
-- [ ] Analisar conectividade.
-- [ ] Comparar BFS e DFS.
-- [ ] Comparar Dijkstra.
-- [ ] Investigar falhas do PRM.
-- [ ] Analisar influência de N.
-- [ ] Analisar influência de K.
-- [ ] Comparar número de arestas e distância.
-- [ ] Gerar tabelas.
-- [ ] Gerar gráficos.
-- [ ] Responder às questões do professor.
+- [x] Analisar conectividade.
+- [x] Comparar BFS e DFS.
+- [x] Comparar Dijkstra.
+- [x] Investigar falhas do PRM (nenhuma observada; possibilidade discutida).
+- [x] Analisar influência de N.
+- [x] Analisar influência de K conceitualmente, sem bateria complementar.
+- [x] Comparar número de arestas e distância.
+- [x] Gerar tabelas em `docs/ANALISE_RESULTADOS.md`.
+- [x] Gerar oito gráficos em `docs/figuras/experimentais/`.
+- [x] Responder às questões do professor.
 
 ## FASE 5 — Entrega acadêmica
 
 ### Etapa 18 — Relatório
 
-- [ ] Introdução.
-- [ ] Descrição do problema.
-- [ ] Representação do grafo.
-- [ ] Implementação do PRM.
-- [ ] Implementação das buscas.
-- [ ] Metodologia experimental.
-- [ ] Tabelas e gráficos.
-- [ ] Discussão dos resultados.
-- [ ] Conclusões.
+- [x] Introdução.
+- [x] Descrição do problema.
+- [x] Representação do grafo.
+- [x] Implementação do PRM.
+- [x] Implementação das buscas.
+- [x] Metodologia experimental.
+- [x] Tabelas e gráficos.
+- [x] Discussão dos resultados.
+- [x] Conclusões.
 
 ### Etapa 19 — Documentação final
 
-- [ ] Atualizar README.
-- [ ] Identificar integrantes.
-- [ ] Informar seed utilizada.
-- [ ] Documentar dependências.
-- [ ] Documentar comandos.
-- [ ] Documentar arquitetura.
-- [ ] Documentar limitações.
-- [ ] Organizar resultados.
+- [x] Atualizar README.
+- [x] Identificar integrantes.
+- [x] Informar seed utilizada: 101.
+- [x] Documentar dependências.
+- [x] Documentar comandos.
+- [x] Documentar arquitetura.
+- [x] Documentar limitações.
+- [x] Organizar resultados e figuras finais.
 
 ### Etapa 20 — Preparação da defesa
 
-- [ ] Explicar geração do mapa.
-- [ ] Explicar lista de adjacência.
-- [ ] Explicar PRM.
-- [ ] Explicar verificação de colisões.
-- [ ] Explicar BFS.
-- [ ] Explicar DFS.
-- [ ] Explicar Dijkstra.
-- [ ] Demonstrar alteração de parâmetros.
-- [ ] Interpretar resultados.
-- [ ] Verificar entregáveis.
+- [x] Preparar explicação da geração do mapa.
+- [x] Preparar explicação da lista de adjacência.
+- [x] Preparar explicação do PRM.
+- [x] Preparar explicação da verificação de colisões.
+- [x] Preparar explicação da BFS.
+- [x] Preparar explicação da DFS.
+- [x] Preparar explicação do Dijkstra.
+- [x] Preparar demonstração de alteração de parâmetros.
+- [x] Preparar interpretação dos resultados.
+- [x] Verificar entregáveis e preservar dados essenciais em `docs/dados/`.
+
+Roteiro em `docs/GUIA_DEFESA.md`. Ensaio oral e participação de todos os integrantes são pendências humanas.
 
 ## Regra de atualização
 

@@ -12,6 +12,7 @@ htmlcov/
 *.temp
 *~
 .DS_Store
+Trabalho_Prático_II___AED_II.pdf
 
 # Saídas de desenvolvimento e arquivos experimentais não versionados.
 resultados/*
