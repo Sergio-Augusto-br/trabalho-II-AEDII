@@ -10,12 +10,12 @@ Organizar o desenvolvimento incremental do simulador de planejamento de caminhos
 - [x] Definição dos requisitos.
 - [x] Planejamento da arquitetura.
 - [x] Preparação do ambiente.
-- [ ] Implementação.
-- [ ] Validação.
-- [ ] Autorização experimental.
-- [ ] Experimentação.
-- [ ] Relatório.
-- [ ] Entrega.
+- [x] Implementação.
+- [x] Validação.
+- [x] Autorização experimental.
+- [x] Experimentação.
+- [x] Relatório.
+- [ ] Entrega ao professor e defesa presencial (dependem dos integrantes).
 
 ## FASE 1 — Preparação
 
@@ -228,7 +228,7 @@ Tarefas:
 - [x] Comparar algoritmos lado a lado.
 - [x] Adicionar legendas.
 - [x] Verificar proporção dos eixos.
-- [ ] Implementar exportação PNG.
+- [x] Implementar exportação PNG (integrada na Etapa 10).
 
 Critérios de aceite:
 
@@ -350,7 +350,7 @@ Comando:
 
 ## PONTO DE CONTROLE OBRIGATÓRIO
 
-STATUS: PROTOCOLO DA ETAPA 14 CONFIRMADO PELO USUÁRIO; EXECUÇÃO OFICIAL DEPENDE DA PROTEÇÃO TÉCNICA.
+STATUS: PONTO DE CONTROLE CUMPRIDO; PROTOCOLO CONFIRMADO, PROTEÇÃO TÉCNICA IMPLEMENTADA E BATERIA OFICIAL EXECUTADA COM AUTORIZAÇÃO DO USUÁRIO.
 
 Após a etapa 13, interromper o desenvolvimento e informar ao usuário:
 
