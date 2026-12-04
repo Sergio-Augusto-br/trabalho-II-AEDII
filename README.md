@@ -56,7 +56,7 @@ As estruturas de grafo e os algoritmos de PRM e busca são implementados no pró
 
 ## Instalação
 
-Pré-requisitos: Python 3.12, `venv` e `pip`. O arquivo `requirements.txt` declara Matplotlib 3.11.2.
+Pré-requisitos: Python 3, `venv` e `pip`. Esta versão foi validada com Python 3.14.7; `requirements.txt` fixa Matplotlib 3.11.2 e NumPy 2.5.5, importado diretamente pela animação.
 
 Após baixar ou clonar o repositório, abra um terminal na raiz do projeto. No Linux:
 
@@ -126,7 +126,7 @@ python main.py --seed 7 --n 12 --k 5 --obstacles 1 --algorithm all --export
 
 | Argumento | Descrição | Padrão |
 | --- | --- | --- |
-| `--seed` | Seed de geração | 101 (provisória) |
+| `--seed` | Seed de geração | 101 (atribuída ao grupo) |
 | `--n` | Número de pontos amostrados | 100 |
 | `--k` | Número de vizinhos candidatos | 5 |
 | `--obstacles` | Quantidade de obstáculos | 10 |
@@ -173,7 +173,7 @@ O PRM gera N pontos livres distintos e inclui os dois extremos, totalizando N + 
 O peso de cada aresta é a distância euclidiana:
 
 $$
-w(u,v)=\\sqrt{(x_u-x_v)^2+(y_u-y_v)^2}
+w(u,v)=\sqrt{(x_u-x_v)^2+(y_u-y_v)^2}
 $$
 
 A seleção dos vizinhos não precisa ser mútua; por isso, o grau de um vértice pode superar K. Um candidato rejeitado por colisão não é substituído por outro mais distante.
@@ -236,7 +236,7 @@ As figuras utilizam escala cartesiana 1:1. A animação representa a ordem de ex
 │   ├── metricas.py       # Contagens, distâncias e tempos
 │   ├── visualizacao.py   # Figuras e animações
 │   ├── exportacao.py     # PNG, CSV e JSON
-│   └── experimentos.py   # Planejamento e baterias reduzidas
+│   └── experimentos.py   # Planejamento, baterias reduzidas e execução oficial autorizada
 ├── tests/               # Testes unitários e integrados
 ├── docs/                # Documentação complementar
 ├── resultados/          # Saídas locais
@@ -265,3 +265,13 @@ As execuções comuns geram diretórios exclusivos em `resultados/desenvolviment
 | `comparacao.png` | Comparação quando os três resultados existem |
 
 Os PNGs são exportados a 300 DPI. Arquivos existentes não são sobrescritos. A pasta `resultados/` é ignorada pelo Git, exceto `.gitkeep`.
+
+## Resultados e entregáveis acadêmicos
+
+A seed **101** foi confirmada como a seed do grupo. O [protocolo experimental](docs/PROTOCOLO_EXPERIMENTAL.md) fixa mapa 100 × 100, dez obstáculos, S=(5,5), G=(95,95), K=5 e N=50, 100, 200 e 500. A [bateria oficial](docs/RESULTADOS_ETAPA15.md) foi executada após autorização do usuário, com um PRM e cinco medições de cada busca por N; terminou sem falhas operacionais. Os dados brutos locais estão em `resultados/experimentos_oficiais/baterias/oficial_seed_101_001/`, pasta ignorada pelo Git. A API exige uma frase de autorização explícita e confere os parâmetros aprovados; o menu e a CLI não oferecem execução oficial automática.
+
+- [Relatório acadêmico](docs/RELATORIO_ACADEMICO.md) e [análise detalhada das dez questões do professor](docs/ANALISE_RESULTADOS.md).
+- [Mapa](docs/figuras/entregaveis/mapa.png), [PRM](docs/figuras/entregaveis/prm.png), [caminho BFS](docs/figuras/entregaveis/bfs.png), [caminho DFS](docs/figuras/entregaveis/dfs.png) e [caminho Dijkstra](docs/figuras/entregaveis/dijkstra.png), para N=100. As figuras foram reconstruídas deterministicamente e comparadas com mapa, grafo, caminhos e visitas da coleta oficial.
+- Oito gráficos experimentais em [`docs/figuras/experimentais/`](docs/figuras/experimentais/GEX-01.png).
+
+Limitações: a grade auxiliar de resolução 1 pode rejeitar corredores contínuos estreitos; o PRM pode permanecer desconectado apesar de existir passagem física. O modelo trata o robô como ponto. Uma seed e um mapa não permitem estimar a taxa de sucesso em ambientes diferentes. As cinco repetições medem variação temporal no mesmo grafo; houve somente uma construção por N. A abertura de janelas depende de backend gráfico disponível.

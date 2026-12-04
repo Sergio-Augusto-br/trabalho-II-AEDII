@@ -442,14 +442,14 @@ Possibilidades:
 
 ### Etapa 19 — Documentação final
 
-- [ ] Atualizar README.
-- [ ] Identificar integrantes.
-- [ ] Informar seed utilizada.
-- [ ] Documentar dependências.
-- [ ] Documentar comandos.
-- [ ] Documentar arquitetura.
-- [ ] Documentar limitações.
-- [ ] Organizar resultados.
+- [x] Atualizar README.
+- [x] Identificar integrantes.
+- [x] Informar seed utilizada: 101.
+- [x] Documentar dependências.
+- [x] Documentar comandos.
+- [x] Documentar arquitetura.
+- [x] Documentar limitações.
+- [x] Organizar resultados e figuras finais.
 
 ### Etapa 20 — Preparação da defesa
 
