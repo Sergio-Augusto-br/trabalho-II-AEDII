@@ -350,7 +350,7 @@ Comando:
 
 ## PONTO DE CONTROLE OBRIGATÓRIO
 
-STATUS: AUDITORIA CONCLUÍDA; EXPERIMENTOS OFICIAIS BLOQUEADOS ATÉ PROTOCOLO E AUTORIZAÇÃO EXPRESSA.
+STATUS: PROTOCOLO DA ETAPA 14 CONFIRMADO PELO USUÁRIO; EXECUÇÃO OFICIAL DEPENDE DA PROTEÇÃO TÉCNICA.
 
 Após a etapa 13, interromper o desenvolvimento e informar ao usuário:
 
@@ -360,18 +360,18 @@ Não executar as etapas seguintes automaticamente.
 
 ## FASE 4 — Experimentação
 
-BLOQUEADA ATÉ AUTORIZAÇÃO EXPRESSA.
+AUTORIZADA PELO USUÁRIO PARA O PROTOCOLO EM `docs/PROTOCOLO_EXPERIMENTAL.md`.
 
 ### Etapa 14 — Protocolo experimental
 
-- [ ] Confirmar a seed atribuída ao grupo.
-- [ ] Confirmar mapa e posições S e G.
-- [ ] Confirmar valores de K.
-- [ ] Confirmar valores de N.
-- [ ] Definir quantidade de repetições temporais.
-- [ ] Definir condições de execução.
-- [ ] Aprovar experimentos complementares.
-- [ ] Obter autorização do usuário.
+- [x] Confirmar a seed atribuída ao grupo: 101.
+- [x] Confirmar mapa 100 × 100, S=(5,5), G=(95,95) e 10 obstáculos.
+- [x] Confirmar K=5.
+- [x] Confirmar N=50,100,200,500.
+- [x] Definir cinco repetições temporais por busca e grafo.
+- [x] Definir condições em `docs/PROTOCOLO_EXPERIMENTAL.md`.
+- [x] Verificar complementares no PDF: nenhum obrigatório nem aprovado.
+- [x] Obter autorização do usuário nesta conversa.
 
 ### Etapa 15 — Experimentos obrigatórios
 
