@@ -330,7 +330,7 @@ Critérios de aceite:
 - [x] Verificar interface CLI.
 - [x] Verificar exportações.
 - [x] Verificar bloqueio experimental.
-- [ ] Corrigir falhas identificadas.
+- [x] Revisar falhas identificadas: nenhuma falha funcional após executar a suíte na `.venv` (271 testes aprovados); a dependência direta de NumPy foi declarada na Etapa 19.
 
 Comando:
 
