@@ -18,7 +18,8 @@ from matplotlib import pyplot as plt
 import main
 from src.configuracao import Configuracao
 from src.experimentos import (
-    ConfiguracaoExperimento, consolidar_resultados, estatisticas_construcao,
+    AUTORIZACAO_OFICIAL, ConfiguracaoExperimento, consolidar_resultados,
+    estatisticas_construcao, executar_bateria_oficial,
     executar_bateria_desenvolvimento, exportar_resultados_consolidados,
     gerar_graficos_experimentais, planejar_experimentos, resumir_observacoes,
 )
@@ -38,6 +39,22 @@ def configuracao(diretorio, **mudancas):
 
 
 class TestPlanejamento(unittest.TestCase):
+    def test_executor_oficial_exige_autorizacao_e_protocolo(self):
+        oficial = ConfiguracaoExperimento(repeticoes_busca=5)
+        with patch("src.experimentos._executar_bateria") as executar:
+            with self.assertRaises(PermissionError):
+                executar_bateria_oficial(oficial, autorizacao="")
+            with self.assertRaises(ValueError):
+                executar_bateria_oficial(
+                    ConfiguracaoExperimento(repeticoes_busca=1),
+                    autorizacao=AUTORIZACAO_OFICIAL,
+                )
+            executar.assert_not_called()
+            executar_bateria_oficial(
+                oficial, autorizacao=AUTORIZACAO_OFICIAL
+            )
+            executar.assert_called_once_with(oficial, "experimentos_oficiais")
+
     def test_planejamento_oficial_nao_executa(self):
         c = ConfiguracaoExperimento()
         with patch("src.experimentos.gerar_mapa") as mapa, patch(

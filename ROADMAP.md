@@ -377,6 +377,8 @@ AUTORIZADA PELO USUÁRIO PARA O PROTOCOLO EM `docs/PROTOCOLO_EXPERIMENTAL.md`.
 
 Executar somente após aprovação.
 
+STATUS: CONCLUÍDA. Coleta e verificação em `docs/RESULTADOS_ETAPA15.md`; dados brutos locais em `resultados/experimentos_oficiais/baterias/oficial_seed_101_001/`.
+
 | Experimento | N | Algoritmos |
 |---|---|---|
 | EXP01-A | 50 | BFS, DFS e Dijkstra |

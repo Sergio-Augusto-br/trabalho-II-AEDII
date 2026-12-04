@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import csv
 import json
+import platform
+import sys
 from dataclasses import dataclass, field, replace
+from importlib.metadata import version
 from math import isfinite
 from pathlib import Path
 from statistics import mean, median, stdev
@@ -21,6 +24,7 @@ from .metricas import (
 )
 
 VALORES_N_OFICIAIS = (50, 100, 200, 500)
+AUTORIZACAO_OFICIAL = "AUTORIZO EXPERIMENTOS OFICIAIS"
 ALGORITMOS = ("bfs", "dfs", "dijkstra")
 FORMATOS = frozenset(("json", "csv", "png"))
 MAX_N_DESENVOLVIMENTO = 12
@@ -140,6 +144,7 @@ class ResultadoBateria:
     estado: str = "planejada"
     diretorio: Path | None = None
     arquivos: dict[str, Path] = field(default_factory=dict)
+    tipo: str = "desenvolvimento"
 
 
 @dataclass(frozen=True, slots=True)
@@ -336,7 +341,7 @@ def gerar_graficos_experimentais(bateria: ResultadoBateria) -> dict[str, object]
                     [x for x, _ in pontos], [y for _, y in pontos],
                     color="#334155", label="PRM", s=45,
                 )
-        eixo.set_title(f"{codigo} — {titulo} (desenvolvimento)")
+        eixo.set_title(f"{codigo} — {titulo} ({bateria.tipo})")
         eixo.set_xlabel("N (amostras)")
         eixo.set_ylabel(unidade)
         eixo.set_xticks(bateria.configuracao.valores_n)
@@ -376,8 +381,10 @@ def _salvar_png(caminho: Path, figura: object) -> Path:
     )
 
 
-def _diretorio_bateria(configuracao: ConfiguracaoExperimento) -> Path:
-    raiz = configuracao.diretorio_base / "desenvolvimento" / "baterias"
+def _diretorio_bateria(
+    configuracao: ConfiguracaoExperimento, tipo: str = "desenvolvimento"
+) -> Path:
+    raiz = configuracao.diretorio_base / tipo / "baterias"
     raiz.mkdir(parents=True, exist_ok=True)
     for indice in range(1, 10000):
         pasta = raiz / f"{configuracao.identificador}_{indice:03d}"
@@ -463,13 +470,44 @@ def executar_bateria_desenvolvimento(
 ) -> ResultadoBateria:
     """Executa N <= 12; continua após falhas operacionais e preserva o parcial."""
     validar_configuracao_experimento(configuracao, desenvolvimento=True)
+    return _executar_bateria(configuracao, "desenvolvimento")
+
+
+def executar_bateria_oficial(
+    configuracao: ConfiguracaoExperimento, *, autorizacao: str
+) -> ResultadoBateria:
+    """Executa somente o protocolo aprovado mediante autorização explícita."""
+    if autorizacao != AUTORIZACAO_OFICIAL:
+        raise PermissionError("A execução oficial exige autorização explícita.")
+    validar_configuracao_experimento(configuracao)
+    base = configuracao.base
+    if (
+        configuracao.valores_n != VALORES_N_OFICIAIS
+        or base.seed != 101 or base.largura != 100 or base.altura != 100
+        or base.quantidade_obstaculos != 10
+        or base.dimensao_minima_obstaculos != 8
+        or base.dimensao_maxima_obstaculos != 20
+        or (base.origem.x, base.origem.y) != (5, 5)
+        or (base.destino.x, base.destino.y) != (95, 95)
+        or configuracao.k != 5 or configuracao.algoritmos != ALGORITMOS
+        or configuracao.repeticoes_construcao != 1
+        or configuracao.repeticoes_busca != 5
+    ):
+        raise ValueError("A configuração difere do protocolo oficial aprovado.")
+    return _executar_bateria(configuracao, "experimentos_oficiais")
+
+
+def _executar_bateria(
+    configuracao: ConfiguracaoExperimento, tipo: str
+) -> ResultadoBateria:
+    """Núcleo compartilhado pelos dois modos, após suas respectivas guardas."""
     plano = planejar_experimentos(configuracao)
-    bateria = ResultadoBateria(configuracao)
-    bateria.diretorio = _diretorio_bateria(configuracao)
+    bateria = ResultadoBateria(configuracao, tipo=tipo)
+    bateria.diretorio = _diretorio_bateria(configuracao, tipo)
     pasta = bateria.diretorio
     base = configuracao.base
     protocolo = {
-        "tipo": "desenvolvimento",
+        "tipo": tipo,
         "identificador": configuracao.identificador,
         "valores_n": list(configuracao.valores_n), "k": configuracao.k,
         "algoritmos": list(configuracao.algoritmos),
@@ -487,7 +525,15 @@ def executar_bateria_desenvolvimento(
             "destino": {"x": base.destino.x, "y": base.destino.y},
             "n": base.n, "k": base.k,
         },
-        "nota": "Dados reduzidos de desenvolvimento, sem validade acadêmica oficial.",
+        "ambiente_execucao": {
+            "python": sys.version.split()[0],
+            "sistema": platform.platform(),
+            "matplotlib": version("matplotlib"),
+            "numpy": version("numpy"),
+        },
+        "nota": ("Dados reduzidos de desenvolvimento, sem validade acadêmica "
+                 "oficial." if tipo == "desenvolvimento" else
+                 "Bateria oficial aprovada no protocolo da Etapa 14."),
     }
     try:
         bateria.arquivos["protocolo.json"] = _salvar_json(
