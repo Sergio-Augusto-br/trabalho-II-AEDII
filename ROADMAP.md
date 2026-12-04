@@ -415,16 +415,16 @@ Possibilidades:
 
 ### Etapa 17 — Análise dos resultados
 
-- [ ] Analisar conectividade.
-- [ ] Comparar BFS e DFS.
-- [ ] Comparar Dijkstra.
-- [ ] Investigar falhas do PRM.
-- [ ] Analisar influência de N.
-- [ ] Analisar influência de K.
-- [ ] Comparar número de arestas e distância.
-- [ ] Gerar tabelas.
-- [ ] Gerar gráficos.
-- [ ] Responder às questões do professor.
+- [x] Analisar conectividade.
+- [x] Comparar BFS e DFS.
+- [x] Comparar Dijkstra.
+- [x] Investigar falhas do PRM (nenhuma observada; possibilidade discutida).
+- [x] Analisar influência de N.
+- [x] Analisar influência de K conceitualmente, sem bateria complementar.
+- [x] Comparar número de arestas e distância.
+- [x] Gerar tabelas em `docs/ANALISE_RESULTADOS.md`.
+- [x] Gerar oito gráficos em `docs/figuras/experimentais/`.
+- [x] Responder às questões do professor.
 
 ## FASE 5 — Entrega acadêmica
 
