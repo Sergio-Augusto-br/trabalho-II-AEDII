@@ -58,6 +58,30 @@ O tempo de construção é uma única observação por N. As distâncias estão 
 
 Os oito gráficos oficiais estão em [`figuras/experimentais/`](figuras/experimentais/GEX-01.png): arestas, grau médio, visitados, tamanho e distância do caminho, tempos de construção e busca, e sucesso. A [análise detalhada](ANALISE_RESULTADOS.md) apresenta intervalos temporais e as dez respostas solicitadas pelo professor.
 
+### Mapas e caminhos encontrados
+
+As figuras a seguir mostram o mesmo mapa e o mesmo PRM para N=100, K=5 e seed 101. Os caminhos de BFS, DFS e Dijkstra correspondem aos resultados da tabela acima; as cinco repetições de cada busca produziram o mesmo caminho. Fonte: elaboração própria a partir da bateria oficial.
+
+**Figura 1 — Mapa gerado com origem, destino e obstáculos.**
+
+![Mapa do ambiente com origem, destino e obstáculos](figuras/entregaveis/mapa.png)
+
+**Figura 2 — PRM construído sobre o mapa, com 102 vértices e 277 arestas.**
+
+![PRM com vértices e arestas sobre o mapa](figuras/entregaveis/prm.png)
+
+**Figura 3 — Caminho da BFS: 14 arestas, distância de 170,905 unidades e 94 vértices visitados.**
+
+![Mapa com vértices explorados e caminho encontrado pela BFS](figuras/entregaveis/bfs.png)
+
+**Figura 4 — Caminho da DFS: 45 arestas, distância de 395,834 unidades e 46 vértices visitados.**
+
+![Mapa com vértices explorados e caminho encontrado pela DFS](figuras/entregaveis/dfs.png)
+
+**Figura 5 — Caminho de Dijkstra: 14 arestas, distância de 163,118 unidades e 92 vértices visitados.**
+
+![Mapa com vértices explorados e caminho encontrado por Dijkstra](figuras/entregaveis/dijkstra.png)
+
 ## 8. Discussão dos resultados
 
 Neste mapa, a quantidade de arestas aumentou com N e todos os PRMs encontraram conexão. A conectividade física do mapa não garante que qualquer PRM a representará; um conjunto de amostras ou conexões insuficiente pode falhar. Não ocorreu falha nesta bateria. A DFS visitou mais vértices que a BFS somente em N=50. Em N=100, 200 e 500, a DFS encontrou G mais cedo na ordem de exploração, apesar de produzir caminhos com mais arestas e maior distância. O número de visitas, portanto, não mede sozinho a qualidade do caminho.
